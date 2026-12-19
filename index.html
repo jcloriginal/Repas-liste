@@ -406,18 +406,40 @@ function defaultEvents(){
 async function init(){
   dbPhotos=await openPhotoDB();
   photoCache=await loadAllPhotos();
-  try{const saved=localStorage.getItem(LS);if(saved)S=Object.assign(S,JSON.parse(saved))}catch(e){}
-  if(!S.events||!S.events.length){S.events=defaultEvents();S.currentEventId=S.events[0].id}
-  if(!S.currentEventId||!S.events.find(e=>e.id===S.currentEventId))S.currentEventId=S.events[0].id;
+
+  // 1) Charger la version locale
+  try{
+    const saved=localStorage.getItem(LS);
+    if(saved){
+      const parsed=JSON.parse(saved);
+      S=Object.assign(S,parsed);
+    }
+  }catch(e){}
+
+  // 2) S'il n'y a aucun événement, créer le menu de démo
+  if(!S.events||!S.events.length){
+    S.events=defaultEvents();
+    S.currentEventId=S.events[0].id;
+  }
+
+  // 3) Vérifier que l'événement courant existe bien
+  if(!S.currentEventId||!S.events.find(e=>e.id===S.currentEventId)){
+    // Si l'ID n'existe plus, prendre le dernier événement utilisé (updatedAt le plus récent)
+    let last=S.events[0];
+    S.events.forEach(e=>{ if((e.updatedAt||0)>(last.updatedAt||0)) last=e; });
+    S.currentEventId=last.id;
+  }
+
   document.getElementById('userIn').value=S.userName||'';
   renderAll();
 }
 
-function persist(skipCloud){
 function persist(){
   S.updatedAt=Date.now();
+  const ev=getEv();
+  if(ev)ev.updatedAt=S.updatedAt;
   try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
-  }
+}
 }
 function setUser(v){S.userName=v;persist(true)}
 function canEdit(){
@@ -776,8 +798,15 @@ function impJson(e){
       const p=JSON.parse(ev.target.result);
       if(!p.events)throw new Error('Fichier invalide');
       if(!confirm('Remplacer par ce fichier ?'))return;
-      S.events=p.events;S.currentEventId=p.currentEventId||p.events[0].id;
-      persist();closeCloud();renderAll();toast('Importé ✅');
+     const localTs=S.updatedAt||0;
+const fileTs=p.updatedAt||0;
+if(fileTs>localTs || confirm('Le fichier importé est plus ancien que la version locale. L\'écraser quand même ?')){
+  S=Object.assign({events:[],currentEventId:null,userName:S.userName,lockedBy:null,lockedAt:0,updatedAt:0},p);
+  if(!S.currentEventId)S.currentEventId=S.events[0].id;
+  persist();closeCloud();renderAll();toast('Importé ✅');
+}else{
+  toast('Import annulé (version locale conservée)');
+}
     }catch(err){alert(err.message)}
     e.target.value='';
   };r.readAsText(f);

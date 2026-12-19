@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#732b27">
 <title>Menus & Courses</title>
 <style>
-:root{--bg:#b94e48;--bg2:#fdf3f0;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
+:root{--bg:#b94e48;--bg2:#fdf3f0;--card:#fff;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
 input,select,textarea,button{font-family:inherit;font-size:16px}
@@ -18,7 +18,7 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#9c3d3
 .cdot.ok{background:#4caf50}.cdot.sync{background:#ffc107}.cdot.err{background:#e53935}
 main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--bor);display:grid;grid-template-columns:repeat(3,1fr);z-index:100}
-.nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.75rem;font-weight:600;cursor:pointer}
+.nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.75rem;font-weight:600;cursor:pointer;padding:.2rem}
 .nitem .ic{font-size:1.35rem;line-height:1}.nitem.active{color:var(--pd)}
 .nbadge{background:var(--pri);color:#fff;font-size:.68rem;padding:1px 5px;border-radius:999px;margin-left:2px}
 .fab{position:fixed;right:1rem;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.75rem 1.15rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;cursor:pointer}
@@ -158,7 +158,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   <button class="nitem" id="navRecipes" onclick="switchTab('recipes')"><span class="ic">📖</span><span>Recettes</span></button>
 </nav>
 
-<!-- MODAL PLAT -->
 <div class="mback no-print" id="dishModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeDishModal()">←</button><h2 id="modalTitle">Nouveau plat</h2><button class="btn bpri bsm" style="flex:0 0 auto" onclick="saveDish()">Enregistrer</button></div>
@@ -189,7 +188,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
-<!-- MODAL EVENTS -->
 <div class="mback no-print" id="eventsModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeEventsModal()">←</button><h2>📅 Événements</h2><span style="width:40px"></span></div>
@@ -200,7 +198,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
-<!-- MODAL IMPORT -->
 <div class="mback no-print" id="importDishesModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeImportDishesModal()">←</button><h2>📥 Importer des plats</h2><span style="width:40px"></span></div>
@@ -209,7 +206,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
-<!-- MODAL PRINT -->
 <div class="mback no-print" id="printModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closePrintModal()">←</button><h2>🖨️ Imprimer</h2><span style="width:40px"></span></div>
@@ -236,7 +232,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
-<!-- MODAL STORAGE / PCLOUD -->
 <div class="mback no-print" id="storageModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeStorageModal()">←</button><h2>💾 Stockage & Partage</h2><span style="width:40px"></span></div>
@@ -259,4 +254,11 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
           <div class="fg"><label>E-mail pCloud</label><input type="email" id="pcEmailIn" placeholder="vous@exemple.com" autocomplete="username"></div>
           <div class="fg"><label>Mot de passe pCloud</label><input type="password" id="pcPassIn" placeholder="••••••••" autocomplete="current-password"></div>
           <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="pcloudLogin(event)">🔐 Se connecter à pCloud</button>
-          <details style="font-size:.82rem;color:var(--mut)"><summary style="cursor:pointer">2FA ? Utiliser un jeton manuel</summary><div class="fg" style="margin-top:.
+          <details style="font-size:.82rem;color:var(--mut)"><summary style="cursor:pointer">2FA ? Utiliser un jeton manuel</summary><div class="fg" style="margin-top:.5rem"><input type="text" id="pcTokenIn" placeholder="access_token"></div><button class="btn bsoft bsm" style="width:100%" onclick="pcloudUseToken()">Utiliser ce jeton</button></details>
+        </div>
+        <div id="pcMsg" style="font-size:.82rem;margin-top:.5rem"></div>
+      </div>
+      <div class="fcard">
+        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">📲 Export / Import JSON</div>
+        <label style="display:flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:600;margin-bottom:.55rem"><input type="checkbox" id="expPhotos" checked style="width:19px;height:19px;accent-color:var(--pri)"> Inclure les photos</label>
+        <button class="btn bpri bsm" style="width:100%;margin-bottom:.

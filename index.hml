@@ -25,7 +25,7 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .nbadge{background:var(--pri);color:#fff;font-size:.68rem;padding:1px 5px;border-radius:999px;margin-left:2px}
 .fab{position:fixed;right:1rem;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.75rem 1.15rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;display:flex;align-items:center;gap:.4rem;cursor:pointer}
 .fab:disabled{opacity:.5}
-.lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.55rem .75rem;margin-bottom:.7rem;font-size:.86rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.5rem}
+.lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.55rem .75rem;margin-bottom:.7rem;font-size:.86rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .lockbar.show{display:flex}
 .lockbar.locked{background:#fdecea;border-color:#f5c6cb;color:#8a1c1c}
 .cat-sec{margin-bottom:1.3rem}
@@ -312,4 +312,19 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 </div>
 
 <!-- MODAL IMPRESSION -->
-<div class="mback no-print" id="
+<div class="mback no-print" id="printModal">
+  <div class="msheet">
+    <div class="mhead">
+      <button class="btn bout bsm" onclick="closePrintModal()">←</button>
+      <h2>🖨️ Que voulez-vous imprimer ?</h2><span style="width:40px"></span>
+    </div>
+    <div class="mbody">
+      <div class="fcard">
+        <label class="pcheck"><input type="checkbox" id="prMenu" checked> 📋 Menu général</label>
+        <label class="pcheck"><input type="checkbox" id="prShopping" checked> 🛒 Liste de courses</label>
+        <div class="psub">
+          <label class="pcheck"><input type="checkbox" id="prHideChecked"> Masquer les articles déjà cochés</label>
+        </div>
+      </div>
+      <div class="fcard">
+        <label class="pcheck"><input type="checkbox" id="prRecipes"

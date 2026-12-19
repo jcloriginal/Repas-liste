@@ -2,43 +2,33 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#732b27">
-<title>Menus & Courses</title>
+<title>Repas & Courses</title>
 <style>
-:root{--bg:#b94e48;--bg2:#fdf3f0;--card:#fff;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
+:root{--bg:#b94e48;--bg2:#fdf3f0;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
 input,select,textarea,button{font-family:inherit;font-size:16px}
 header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#9c3d38,#732b27);color:#fff;padding:.65rem .9rem;padding-top:calc(.65rem + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .event-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.95rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
-.ebtn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem .65rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;position:relative}
-.cdot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#bbb}
-.cdot.ok{background:#4caf50}.cdot.sync{background:#ffc107}.cdot.err{background:#e53935}
+.ebtn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem .65rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer}
 main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--bor);display:grid;grid-template-columns:repeat(3,1fr);z-index:100}
 .nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.75rem;font-weight:600;cursor:pointer;padding:.2rem}
 .nitem .ic{font-size:1.35rem;line-height:1}.nitem.active{color:var(--pd)}
-.nbadge{background:var(--pri);color:#fff;font-size:.68rem;padding:1px 5px;border-radius:999px;margin-left:2px}
 .fab{position:fixed;right:1rem;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.75rem 1.15rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;cursor:pointer}
 .lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.55rem .75rem;margin-bottom:.7rem;font-size:.86rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .lockbar.show{display:flex}.lockbar.locked{background:#fdecea;border-color:#f5c6cb;color:#8a1c1c}
 .cat-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.55rem;padding-bottom:.3rem;border-bottom:2px solid rgba(255,255,255,.35)}
 .cat-head h2{margin:0;font-size:1.05rem;color:#fff;flex:1}
 .cbtn{background:#fff;color:var(--pd);border:none;border-radius:8px;padding:.35rem .6rem;font-weight:800;font-size:.82rem;cursor:pointer}
-.cbtn.imp{background:var(--acc)}
 .dcard{background:#fff;border:1px solid var(--bor);border-radius:14px;padding:.8rem;margin-bottom:.65rem;display:flex;gap:.75rem;align-items:center;cursor:pointer}
-.dthumb{width:58px;height:58px;border-radius:10px;object-fit:cover;flex-shrink:0;border:1px solid var(--bor);background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.dthumb{width:50px;height:50px;border-radius:10px;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
 .dinfo{flex:1;min-width:0}.dname{font-weight:700;font-size:1rem;margin:0 0 .2rem 0;word-break:break-word}
 .badges{display:flex;flex-wrap:wrap;gap:.3rem}.badge{background:var(--acc);color:var(--pd);padding:.12rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700}
-.darrow{color:var(--pri);font-size:1.2rem;font-weight:bold}
 .empty{text-align:center;padding:1.5rem 1rem;color:var(--mut);background:#fff;border-radius:12px;border:1px dashed var(--bor);font-size:.92rem}
-.stbar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.8rem;flex-wrap:wrap}
-.pills{display:flex;gap:.35rem;flex-wrap:wrap}
-.pill{border:1px solid transparent;background:rgba(255,255,255,.92);color:var(--pd);padding:.35rem .7rem;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer}
-.pill.active{background:var(--pdd);color:#fff}
-.btop{background:#fff;color:var(--pd);font-weight:800}.tlabel{color:#fff;font-weight:700}
 .sitem{background:#fff;border:1px solid var(--bor);border-radius:12px;padding:.7rem .8rem;margin-bottom:.55rem;display:flex;align-items:flex-start;gap:.7rem;cursor:pointer}
 .sitem.chk{opacity:.6;background:#f7f4f3}.sitem.chk .iname,.sitem.chk .iqty{text-decoration:line-through}
 .cbox{width:26px;height:26px;border-radius:7px;border:2px solid var(--pri);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;background:#fff;color:#fff;font-weight:bold;font-size:1rem}
@@ -51,8 +41,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .rcard{background:#fff;border:1px solid var(--bor);border-radius:14px;padding:.9rem;margin-bottom:.85rem}
 .rcard h3{margin:0 0 .3rem 0;font-size:1.05rem;color:var(--pd)}
 .rtext{white-space:pre-wrap;background:#fdf4f2;padding:.65rem;border-radius:9px;margin:.5rem 0;font-size:.93rem}
-.pgal{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
-.pthumb{width:78px;height:78px;border-radius:9px;object-fit:cover;border:1px solid var(--bor);cursor:pointer}
 .mback{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none}
 .mback.open{display:block}
 .msheet{position:fixed;inset:0;background:var(--bg2);display:flex;flex-direction:column;max-width:720px;margin:0 auto}
@@ -78,12 +66,6 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .ichips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
 .ichip{background:var(--acc);color:var(--pd);padding:.3rem .55rem;border-radius:999px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem}
 .ichip button{border:none;background:none;color:var(--pd);font-weight:bold;font-size:1rem;cursor:pointer}
-.pbtns{display:flex;gap:.5rem;margin-bottom:.5rem}
-.pbtns label{flex:1;background:var(--acc);color:var(--pd);padding:.65rem;border-radius:9px;font-weight:700;font-size:.88rem;text-align:center;cursor:pointer}
-.pbtns input[type="file"]{display:none}
-.mpwrap{position:relative;width:82px;height:82px}
-.mpwrap img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid var(--bor)}
-.mpwrap button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#d93838;color:#fff;border:none;font-weight:bold;font-size:.8rem;cursor:pointer}
 .pcheck{display:flex;align-items:center;gap:.55rem;padding:.5rem .15rem;font-weight:700;font-size:.95rem;border-bottom:1px solid var(--bor);cursor:pointer}
 .pcheck input{width:21px;height:21px;accent-color:var(--pri);flex-shrink:0}
 .psub{margin:.15rem 0 .4rem 1.5rem;padding-left:.6rem;border-left:2px solid var(--acc)}
@@ -95,15 +77,12 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .evrow.cur{background:#fdf3f0;border-radius:8px;font-weight:700}
 .evname{flex:1;min-width:0;cursor:pointer}.evacts{display:flex;gap:.25rem}
 .evacts button{background:#fff;border:1px solid var(--bor);border-radius:6px;padding:.2rem .4rem;font-size:.8rem;cursor:pointer}
-.lbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:1rem}
-.lbox.open{display:flex}.lbox img{max-width:100%;max-height:90vh;border-radius:8px}
-.lclose{position:absolute;top:1rem;right:1rem;background:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:1.3rem;font-weight:bold;cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 24px);background:#2d2327;color:#fff;padding:.65rem 1rem;border-radius:999px;font-size:.86rem;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 #printArea{display:none}
 @media print{
  body{background:#fff!important;color:#000!important}
- header,main,.bnav,.fab,.no-print,.toast,.lbox,.mback{display:none!important}
+ header,main,.bnav,.fab,.no-print,.toast,.mback{display:none!important}
  #printArea{display:block!important;padding:0 10px;font-size:11pt}
  #printArea h1{font-size:17pt;margin:0 0 4px 0;color:#b94e48}
  #printArea .pdate{font-size:9pt;color:#777;margin-bottom:10px}
@@ -112,10 +91,9 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
  #printArea h4{font-size:11.5pt;margin:0 0 4px 0;color:#732b27}
  .psec{margin-bottom:14px}.pdish{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin-bottom:8px}
  .prtext{white-space:pre-wrap;background:#fafafa;padding:6px 8px;border-radius:6px;border:1px solid #eee;margin-top:3px}
- .pphotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pphotos img{width:110px;height:110px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
- .pgall{display:flex;flex-wrap:wrap;gap:8px}.pgitem{width:140px;text-align:center;font-size:8.5pt}.pgitem img{width:140px;height:140px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
  .pstable{width:100%;border-collapse:collapse;font-size:10pt}.pstable th,.pstable td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}
- .pstable th{background:#f7e3df}.pdet{font-size:8pt;color:#555}.pmlist{margin:2px 0 6px 18px;padding:0}
+ .pstable th{background:#f7e3df}.pdet{font-size:8pt;color:#555}
+ .pmlist{margin:2px 0 6px 18px;padding:0}
 }
 </style>
 </head>
@@ -125,7 +103,7 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   <button class="event-btn" onclick="openEventsModal()">📅 <span id="eventBtnName">Noël</span> ▾</button>
   <div style="display:flex;gap:.35rem">
     <button class="ebtn" onclick="openPrintModal('all')">🖨️</button>
-    <button class="ebtn" onclick="openStorageModal()">💾<span class="cdot" id="cloudDot"></span></button>
+    <button class="ebtn" onclick="openStorageModal()">💾</button>
   </div>
 </header>
 
@@ -133,19 +111,17 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   <div id="lockBar" class="lockbar no-print"></div>
   <section id="menuView"><div id="menuContainer"></div></section>
   <section id="shoppingView" style="display:none">
-    <div class="stbar no-print">
-      <div class="pills">
-        <button class="pill active" id="pillAll" onclick="setShoppingFilter('all')">Tout</button>
-        <button class="pill" id="pillTodo" onclick="setShoppingFilter('todo')">À acheter</button>
-        <button class="pill" id="pillDone" onclick="setShoppingFilter('done')">Pris</button>
-      </div>
-      <button class="btn btop bsm" onclick="openPrintModal('shopping')">🖨️ PDF</button>
+    <div class="stbar no-print" style="display:flex;justify-content:space-between;margin-bottom:.8rem">
+      <button class="btn btop bsm" onclick="openPrintModal('shopping')">🖨️ PDF Courses</button>
     </div>
     <div id="shoppingContainer"></div>
     <div class="erow no-print"><input type="text" id="extraShopInput" placeholder="Article libre..."><button class="btn bsoft bsm" onclick="addExtraShopping()">+ Ajouter</button></div>
   </section>
   <section id="recipesView" style="display:none">
-    <div class="stbar no-print"><strong class="tlabel">Recettes & Documents</strong><button class="btn btop bsm" onclick="openPrintModal('recipes')">🖨️ PDF Recettes</button></div>
+    <div class="stbar no-print" style="display:flex;justify-content:space-between;margin-bottom:.8rem">
+      <strong style="color:#fff">Recettes</strong>
+      <button class="btn btop bsm" onclick="openPrintModal('recipes')">🖨️ PDF Recettes</button>
+    </div>
     <div id="recipesContainer"></div>
   </section>
 </main>
@@ -154,10 +130,11 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 
 <nav class="bnav no-print">
   <button class="nitem active" id="navMenu" onclick="switchTab('menu')"><span class="ic">📋</span><span>Menu</span></button>
-  <button class="nitem" id="navShopping" onclick="switchTab('shopping')"><span class="ic">🛒</span><span>Courses <span class="nbadge" id="shoppingBadge">0</span></span></button>
+  <button class="nitem" id="navShopping" onclick="switchTab('shopping')"><span class="ic">🛒</span><span>Courses</span></button>
   <button class="nitem" id="navRecipes" onclick="switchTab('recipes')"><span class="ic">📖</span><span>Recettes</span></button>
 </nav>
 
+<!-- MODAL PLAT -->
 <div class="mback no-print" id="dishModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeDishModal()">←</button><h2 id="modalTitle">Nouveau plat</h2><button class="btn bpri bsm" style="flex:0 0 auto" onclick="saveDish()">Enregistrer</button></div>
@@ -181,13 +158,13 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
         </div>
         <datalist id="ingredientNamesList"></datalist><div class="isugg" id="ingSuggestions"></div><div class="ichips" id="modalIngChips"></div>
       </div></div>
-      <div class="fcard"><div class="fg"><label>📝 Recette</label><textarea id="dishRecipe" rows="4"></textarea></div><div class="fg"><label>🔗 Liens / docs</label><textarea id="dishLinks" rows="2"></textarea></div></div>
-      <div class="fcard"><div class="fg"><label>📷 Photos</label><div class="pbtns"><label>📷 Prendre<input type="file" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)"></label><label>🖼️ Galerie<input type="file" accept="image/*" multiple onchange="handlePhotoSelect(event)"></label></div><div class="pgal" id="modalPhotoGallery"></div></div></div>
+      <div class="fcard"><div class="fg"><label>📝 Recette</label><textarea id="dishRecipe" rows="4"></textarea></div><div class="fg"><label>🔗 Liens</label><textarea id="dishLinks" rows="2"></textarea></div></div>
     </div>
     <div class="mfoot"><button class="btn bout" onclick="closeDishModal()">Annuler</button><button class="btn bpri" onclick="saveDish()">✓ Enregistrer</button></div>
   </div>
 </div>
 
+<!-- MODAL EVENTS -->
 <div class="mback no-print" id="eventsModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeEventsModal()">←</button><h2>📅 Événements</h2><span style="width:40px"></span></div>
@@ -198,6 +175,7 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
+<!-- MODAL IMPORT -->
 <div class="mback no-print" id="importDishesModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeImportDishesModal()">←</button><h2>📥 Importer des plats</h2><span style="width:40px"></span></div>
@@ -206,6 +184,7 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
+<!-- MODAL PRINT -->
 <div class="mback no-print" id="printModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closePrintModal()">←</button><h2>🖨️ Imprimer</h2><span style="width:40px"></span></div>
@@ -213,52 +192,113 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
       <div class="fcard">
         <label class="pcheck"><input type="checkbox" id="prMenu" checked> 📋 Menu général</label>
         <label class="pcheck"><input type="checkbox" id="prShopping" checked> 🛒 Liste de courses</label>
-        <div class="psub"><label class="pcheck"><input type="checkbox" id="prHideChecked"> Masquer les articles cochés</label></div>
       </div>
       <div class="fcard">
         <label class="pcheck"><input type="checkbox" id="prRecipes" checked> 📖 Recettes</label>
-        <div class="psub">
-          <label class="pcheck"><input type="checkbox" id="prRecIng" checked> Ingrédients</label>
-          <label class="pcheck"><input type="checkbox" id="prRecText" checked> Préparation</label>
-          <label class="pcheck"><input type="checkbox" id="prRecLinks" checked> Liens / docs</label>
-          <label class="pcheck"><input type="checkbox" id="prRecPhotos" checked> Photos</label>
-        </div>
         <div class="plist" id="printDishList"></div>
-        <div style="display:flex;gap:.4rem;margin-top:.45rem"><button class="btn bsoft bsm" onclick="selectAllPrint(true)">Tous</button><button class="btn bsoft bsm" onclick="selectAllPrint(false)">Aucun</button></div>
       </div>
-      <div class="fcard"><label class="pcheck"><input type="checkbox" id="prGallery"> 📷 Galerie photos uniquement</label></div>
     </div>
     <div class="mfoot"><button class="btn bout" onclick="closePrintModal()">Annuler</button><button class="btn bpri" onclick="executePrint()">🖨️ Imprimer / PDF</button></div>
   </div>
 </div>
 
+<!-- MODAL PCLOUD / STORAGE -->
 <div class="mback no-print" id="storageModal">
   <div class="msheet">
-    <div class="mhead"><button class="btn bout bsm" onclick="closeStorageModal()">←</button><h2>💾 Stockage & Partage</h2><span style="width:40px"></span></div>
+    <div class="mhead"><button class="btn bout bsm" onclick="closeStorageModal()">←</button><h2>💾 pCloud & Verrouillage</h2><span style="width:40px"></span></div>
     <div class="mbody">
-      <div class="fcard" id="storageInfo"></div>
       <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">👤 Votre nom (verrouillage)</div>
+        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">👤 Votre prénom</div>
         <input type="text" id="userNameInput" placeholder="Ex: Jean, Marie..." oninput="setUserName(this.value)" style="width:100%;padding:.65rem .75rem;border:1px solid #d8b8b2;border-radius:9px">
-        <div class="hint">Sert à afficher qui modifie le fichier en cours.</div>
       </div>
       <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">☁️ pCloud</div>
+        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">☁️ Connexion pCloud</div>
         <div id="pcOn" style="display:none">
           <div style="background:#e8f5e9;border-radius:8px;padding:.55rem;margin-bottom:.5rem;font-size:.86rem">✅ Connecté (<span id="pcEmail"></span>)<br><span id="pcLast" style="font-size:.8rem;color:#555"></span></div>
-          <label style="display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;margin-bottom:.5rem"><input type="checkbox" id="pcAuto" onchange="state.pCloud.autoSync=this.checked;persist(true)"> Synchronisation automatique</label>
+          <label style="display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;margin-bottom:.5rem"><input type="checkbox" id="pcAuto" onchange="state.pCloud.autoSync=this.checked;persist(true)"> Synchronisation auto</label>
           <div style="display:flex;gap:.4rem;margin-bottom:.4rem"><button class="btn bpri bsm" onclick="syncToPCloud(true)">📤 Envoyer</button><button class="btn bout bsm" onclick="loadFromPCloud(true)">📥 Recharger</button></div>
           <button class="btn bout bsm" style="width:100%;color:#b33" onclick="pcloudDisconnect()">🔌 Déconnecter</button>
         </div>
         <div id="pcOff">
-          <div class="fg"><label>E-mail pCloud</label><input type="email" id="pcEmailIn" placeholder="vous@exemple.com" autocomplete="username"></div>
-          <div class="fg"><label>Mot de passe pCloud</label><input type="password" id="pcPassIn" placeholder="••••••••" autocomplete="current-password"></div>
-          <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="pcloudLogin(event)">🔐 Se connecter à pCloud</button>
-          <details style="font-size:.82rem;color:var(--mut)"><summary style="cursor:pointer">2FA ? Utiliser un jeton manuel</summary><div class="fg" style="margin-top:.5rem"><input type="text" id="pcTokenIn" placeholder="access_token"></div><button class="btn bsoft bsm" style="width:100%" onclick="pcloudUseToken()">Utiliser ce jeton</button></details>
+          <div class="fg"><label>E-mail pCloud</label><input type="email" id="pcEmailIn" placeholder="vous@exemple.com"></div>
+          <div class="fg"><label>Mot de passe pCloud</label><input type="password" id="pcPassIn" placeholder="••••••••"></div>
+          <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="pcloudLogin(event)">🔐 Se connecter</button>
+          <details style="font-size:.82rem;color:var(--mut)"><summary style="cursor:pointer">2FA ? Jeton manuel</summary><div class="fg" style="margin-top:.5rem"><input type="text" id="pcTokenIn" placeholder="access_token"></div><button class="btn bsoft bsm" style="width:100%" onclick="pcloudUseToken()">Utiliser ce jeton</button></details>
         </div>
         <div id="pcMsg" style="font-size:.82rem;margin-top:.5rem"></div>
       </div>
       <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">📲 Export / Import JSON</div>
-        <label style="display:flex;align-items:center;gap:.45rem;font-size:.86rem;font-weight:600;margin-bottom:.55rem"><input type="checkbox" id="expPhotos" checked style="width:19px;height:19px;accent-color:var(--pri)"> Inclure les photos</label>
-        <button class="btn bpri bsm" style="width:100%;margin-bottom:.
+        <button class="btn bout bsm" style="width:100%" onclick="exportJson()">📤 Exporter JSON local</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const LS='repas_simple_v1';
+let state={events:[],currentEventId:null,userName:localStorage.getItem('userName')||'',pCloud:{email:'',token:'',autoSync:true,lastSync:null}};
+let curIngs=[],curCat='Entrées';
+
+function uid(){return Math.random().toString(36).slice(2,10)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2200)}
+function getEv(){return state.events.find(e=>e.id===state.currentEventId)||state.events[0]}
+function setUserName(v){state.userName=v;localStorage.setItem('userName',v);persist(true)}
+function clean(n){return n.trim().replace(/^(de\s+|d'|du\s+|des\s+|la\s+|le\s+|les\s+|l')/i,'').replace(/\s+/g,' ').trim()}
+function norm(n){return clean(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+
+function getAllIngs(){
+  const s=new Set();
+  state.events.forEach(ev=>(ev.dishes||[]).forEach(d=>(d.ingredients||[]).forEach(i=>{if(i.name)s.add(i.name)})));
+  return [...s].sort();
+}
+
+function init(){
+  try{
+    const saved=localStorage.getItem(LS);
+    if(saved)state=Object.assign(state,JSON.parse(saved));
+  }catch(e){}
+  if(!state.events||!state.events.length)state.events=[{id:uid(),name:'Noël',dishes:[],checkedShopping:{},extraShopping:[]}];
+  if(!state.currentEventId)state.currentEventId=state.events[0].id;
+  if(state.pCloud?.token)fetchCloud().then(c=>{if(c&&c.updatedAt>(state.updatedAt||0)){state=c;renderAll();toast('Rechargé depuis pCloud')}}).catch(()=>{});
+  document.getElementById('userNameInput').value=state.userName||'';
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state.pCloud?.token)fetchCloud().then(c=>{if(c&&c.updatedAt>(state.updatedAt||0)){state=c;renderAll();toast('Mis à jour pCloud')}}).catch(()=>{})});
+  renderAll();
+}
+
+function persist(skipCloud){
+  state.updatedAt=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  if(!skipCloud&&state.pCloud?.token&&state.pCloud?.autoSync){
+    clearTimeout(window.ps);window.ps=setTimeout(()=>syncToPCloud(false),2000);
+  }
+}
+
+function renderAll(){
+  const ev=getEv();document.getElementById('eventBtnName').textContent=ev?ev.name:'Noël';
+  renderMenu();renderShopping();renderRecipes();updateLockBar();
+}
+function renderLockBar(){
+  const bar=document.getElementById('lockBar');
+  if(!state.lockedBy||state.lockedBy===state.userName){
+    bar.className='lockbar show';bar.innerHTML='✏️ Vous pouvez modifier <button class="btn bsoft bsm" onclick="releaseLock()">Libérer</button>';
+    return;
+  }
+  if(Date.now()-(state.lockedAt||0)>600000){state.lockedBy=null;bar.className='lockbar';return}
+  bar.className='lockbar locked show';
+  bar.innerHTML=`🔒 En cours de modif par <b>${esc(state.lockedBy)}</b> <button class="btn bout bsm" onclick="takeLock()">Prendre la main</button>`;
+}
+function takeLock(){state.lockedBy=state.userName||'Moi';state.lockedAt=Date.now();persist();renderLockBar();toast('Verrou pris')}
+function releaseLock(){state.lockedBy=null;state.lockedAt=0;persist();renderLockBar()}
+
+function renderMenu(){
+  const c=document.getElementById('menuContainer'),ev=getEv();if(!ev)return;
+  const cats=[{k:'Entrées',l:'🥗 Entrées'},{k:'Plats',l:'🍽️ Plats'},{k:'Desserts / Surprises',l:'🍰 Desserts'}];
+  c.innerHTML='';
+  cats.forEach(cat=>{
+    const list=ev.dishes.filter(d=>d.category===cat.k);
+    const sec=document.createElement('div');sec.style.marginBottom='1.2rem';
+    sec.innerHTML=`<div

@@ -7,25 +7,23 @@
 <meta name="theme-color" content="#732b27">
 <title>Menus & Courses</title>
 <style>
-:root{--bg:#b94e48;--bg2:#fdf3f0;--card:#fff;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
+:root{--bg:#b94e48;--bg2:#fdf3f0;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:64px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45;overflow-x:hidden}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.45}
 input,select,textarea,button{font-family:inherit;font-size:16px}
 header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#9c3d38,#732b27);color:#fff;padding:.65rem .9rem;padding-top:calc(.65rem + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:.5rem}
-.event-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.95rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;display:flex;align-items:center;gap:.35rem;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
+.event-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.95rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
 .ebtn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem .65rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;position:relative}
 .cdot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:#bbb}
 .cdot.ok{background:#4caf50}.cdot.sync{background:#ffc107}.cdot.err{background:#e53935}
 main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--bor);display:grid;grid-template-columns:repeat(3,1fr);z-index:100}
-.nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.75rem;font-weight:600;cursor:pointer;position:relative;padding:.2rem}
-.nitem .ic{font-size:1.35rem;line-height:1}
-.nitem.active{color:var(--pd)}
+.nitem{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.75rem;font-weight:600;cursor:pointer}
+.nitem .ic{font-size:1.35rem;line-height:1}.nitem.active{color:var(--pd)}
 .nbadge{background:var(--pri);color:#fff;font-size:.68rem;padding:1px 5px;border-radius:999px;margin-left:2px}
-.fab{position:fixed;right:1rem;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.75rem 1.15rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;display:flex;align-items:center;gap:.4rem;cursor:pointer}
+.fab{position:fixed;right:1rem;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.75rem 1.15rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;cursor:pointer}
 .lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.55rem .75rem;margin-bottom:.7rem;font-size:.86rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
-.lockbar.show{display:flex}
-.lockbar.locked{background:#fdecea;border-color:#f5c6cb;color:#8a1c1c}
+.lockbar.show{display:flex}.lockbar.locked{background:#fdecea;border-color:#f5c6cb;color:#8a1c1c}
 .cat-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.55rem;padding-bottom:.3rem;border-bottom:2px solid rgba(255,255,255,.35)}
 .cat-head h2{margin:0;font-size:1.05rem;color:#fff;flex:1}
 .cbtn{background:#fff;color:var(--pd);border:none;border-radius:8px;padding:.35rem .6rem;font-weight:800;font-size:.82rem;cursor:pointer}
@@ -40,8 +38,7 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .pills{display:flex;gap:.35rem;flex-wrap:wrap}
 .pill{border:1px solid transparent;background:rgba(255,255,255,.92);color:var(--pd);padding:.35rem .7rem;border-radius:999px;font-size:.82rem;font-weight:700;cursor:pointer}
 .pill.active{background:var(--pdd);color:#fff}
-.btop{background:#fff;color:var(--pd);font-weight:800}
-.tlabel{color:#fff;font-weight:700}
+.btop{background:#fff;color:var(--pd);font-weight:800}.tlabel{color:#fff;font-weight:700}
 .sitem{background:#fff;border:1px solid var(--bor);border-radius:12px;padding:.7rem .8rem;margin-bottom:.55rem;display:flex;align-items:flex-start;gap:.7rem;cursor:pointer}
 .sitem.chk{opacity:.6;background:#f7f4f3}.sitem.chk .iname,.sitem.chk .iqty{text-decoration:line-through}
 .cbox{width:26px;height:26px;border-radius:7px;border:2px solid var(--pri);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;background:#fff;color:#fff;font-weight:bold;font-size:1rem}
@@ -64,10 +61,8 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .mbody{flex:1;overflow-y:auto;padding:.9rem .9rem 2rem}
 .mfoot{background:#fff;padding:.65rem .9rem;border-top:1px solid var(--bor);display:flex;gap:.6rem}
 .btn{border:none;border-radius:10px;padding:.65rem 1rem;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.35rem}
-.bpri{background:var(--pri);color:#fff;flex:1}
-.bout{background:#fff;border:1px solid var(--pri);color:var(--pd)}
-.bsm{padding:.45rem .75rem;font-size:.84rem}
-.bsoft{background:var(--acc);color:var(--pd)}
+.bpri{background:var(--pri);color:#fff;flex:1}.bout{background:#fff;border:1px solid var(--pri);color:var(--pd)}
+.bsm{padding:.45rem .75rem;font-size:.84rem}.bsoft{background:var(--acc);color:var(--pd)}
 .fcard{background:#fff;border:1px solid var(--bor);border-radius:12px;padding:.8rem;margin-bottom:.75rem}
 .fg{margin-bottom:.75rem}.fg label{display:block;font-weight:700;font-size:.86rem;margin-bottom:.3rem;color:var(--pd)}
 .fg input,.fg textarea,.fg select{width:100%;padding:.65rem .75rem;border:1px solid #d8b8b2;border-radius:9px;background:#fff;color:var(--txt)}
@@ -84,25 +79,21 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
 .ichip{background:var(--acc);color:var(--pd);padding:.3rem .55rem;border-radius:999px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem}
 .ichip button{border:none;background:none;color:var(--pd);font-weight:bold;font-size:1rem;cursor:pointer}
 .pbtns{display:flex;gap:.5rem;margin-bottom:.5rem}
-.pbtns label{flex:1;background:var(--acc);color:var(--pd);padding:.65rem;border-radius:9px;font-weight:700;font-size:.88rem;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.pbtns label{flex:1;background:var(--acc);color:var(--pd);padding:.65rem;border-radius:9px;font-weight:700;font-size:.88rem;text-align:center;cursor:pointer}
 .pbtns input[type="file"]{display:none}
 .mpwrap{position:relative;width:82px;height:82px}
 .mpwrap img{width:100%;height:100%;object-fit:cover;border-radius:9px;border:1px solid var(--bor)}
 .mpwrap button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#d93838;color:#fff;border:none;font-weight:bold;font-size:.8rem;cursor:pointer}
 .pcheck{display:flex;align-items:center;gap:.55rem;padding:.5rem .15rem;font-weight:700;font-size:.95rem;border-bottom:1px solid var(--bor);cursor:pointer}
-.pcheck:last-child{border-bottom:none}
 .pcheck input{width:21px;height:21px;accent-color:var(--pri);flex-shrink:0}
 .psub{margin:.15rem 0 .4rem 1.5rem;padding-left:.6rem;border-left:2px solid var(--acc)}
 .psub .pcheck{border-bottom:none;padding:.25rem 0;font-weight:600;font-size:.88rem}
-.psub input{width:18px;height:18px}
 .plist{max-height:240px;overflow-y:auto;border:1px solid var(--bor);border-radius:9px;padding:.35rem .55rem;background:#fff;margin-top:.45rem}
 .pcat{font-size:.75rem;font-weight:800;color:var(--pd);margin:.45rem 0 .1rem;text-transform:uppercase}
 .prow{display:flex;align-items:center;gap:.45rem;padding:.28rem 0;font-size:.9rem;cursor:pointer}
-.prow input{width:18px;height:18px;accent-color:var(--pri);flex-shrink:0}
 .evrow{display:flex;align-items:center;gap:.5rem;padding:.55rem .4rem;border-bottom:1px solid var(--bor)}
 .evrow.cur{background:#fdf3f0;border-radius:8px;font-weight:700}
-.evname{flex:1;min-width:0;cursor:pointer}
-.evacts{display:flex;gap:.25rem}
+.evname{flex:1;min-width:0;cursor:pointer}.evacts{display:flex;gap:.25rem}
 .evacts button{background:#fff;border:1px solid var(--bor);border-radius:6px;padding:.2rem .4rem;font-size:.8rem;cursor:pointer}
 .lbox{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:1rem}
 .lbox.open{display:flex}.lbox img{max-width:100%;max-height:90vh;border-radius:8px}
@@ -120,16 +111,11 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
  #printArea h3.pcatp{font-size:11.5pt;margin:10px 0 4px 0;color:#333}
  #printArea h4{font-size:11.5pt;margin:0 0 4px 0;color:#732b27}
  .psec{margin-bottom:14px}.pdish{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin-bottom:8px}
- .psubp{margin:4px 0}.psubp ul{margin:2px 0 0 16px;padding:0}
  .prtext{white-space:pre-wrap;background:#fafafa;padding:6px 8px;border-radius:6px;border:1px solid #eee;margin-top:3px}
- .pphotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
- .pphotos img{width:110px;height:110px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
- .pgall{display:flex;flex-wrap:wrap;gap:8px}.pgitem{width:140px;text-align:center;font-size:8.5pt}
- .pgitem img{width:140px;height:140px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
- .pstable{width:100%;border-collapse:collapse;font-size:10pt}
- .pstable th,.pstable td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}
- .pstable th{background:#f7e3df}.pdet{font-size:8pt;color:#555}
- .pmlist{margin:2px 0 6px 18px;padding:0}
+ .pphotos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pphotos img{width:110px;height:110px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
+ .pgall{display:flex;flex-wrap:wrap;gap:8px}.pgitem{width:140px;text-align:center;font-size:8.5pt}.pgitem img{width:140px;height:140px;object-fit:cover;border-radius:6px;border:1px solid #ddd}
+ .pstable{width:100%;border-collapse:collapse;font-size:10pt}.pstable th,.pstable td{border-bottom:1px solid #ddd;padding:4px 6px;text-align:left;vertical-align:top}
+ .pstable th{background:#f7e3df}.pdet{font-size:8pt;color:#555}.pmlist{margin:2px 0 6px 18px;padding:0}
 }
 </style>
 </head>
@@ -156,16 +142,10 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
       <button class="btn btop bsm" onclick="openPrintModal('shopping')">🖨️ PDF</button>
     </div>
     <div id="shoppingContainer"></div>
-    <div class="erow no-print">
-      <input type="text" id="extraShopInput" placeholder="Ajouter un article libre...">
-      <button class="btn bsoft bsm" onclick="addExtraShopping()">+ Ajouter</button>
-    </div>
+    <div class="erow no-print"><input type="text" id="extraShopInput" placeholder="Article libre..."><button class="btn bsoft bsm" onclick="addExtraShopping()">+ Ajouter</button></div>
   </section>
   <section id="recipesView" style="display:none">
-    <div class="stbar no-print">
-      <strong class="tlabel">Recettes & Documents</strong>
-      <button class="btn btop bsm" onclick="openPrintModal('recipes')">🖨️ PDF Recettes</button>
-    </div>
+    <div class="stbar no-print"><strong class="tlabel">Recettes & Documents</strong><button class="btn btop bsm" onclick="openPrintModal('recipes')">🖨️ PDF Recettes</button></div>
     <div id="recipesContainer"></div>
   </section>
 </main>
@@ -178,109 +158,58 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
   <button class="nitem" id="navRecipes" onclick="switchTab('recipes')"><span class="ic">📖</span><span>Recettes</span></button>
 </nav>
 
+<!-- MODAL PLAT -->
 <div class="mback no-print" id="dishModal">
   <div class="msheet">
-    <div class="mhead">
-      <button class="btn bout bsm" onclick="closeDishModal()">←</button>
-      <h2 id="modalTitle">Nouveau plat</h2>
-      <button class="btn bpri bsm" style="flex:0 0 auto" id="saveDishBtn" onclick="saveDish()">Enregistrer</button>
-    </div>
+    <div class="mhead"><button class="btn bout bsm" onclick="closeDishModal()">←</button><h2 id="modalTitle">Nouveau plat</h2><button class="btn bpri bsm" style="flex:0 0 auto" onclick="saveDish()">Enregistrer</button></div>
     <div class="mbody">
       <input type="hidden" id="dishId">
       <div class="fcard">
-        <div class="fg">
-          <label>Catégorie</label>
-          <div class="seg">
-            <button type="button" class="sbtn active" data-cat="Entrées" onclick="selectCategory(this)">🥗 Entrée</button>
-            <button type="button" class="sbtn" data-cat="Plats" onclick="selectCategory(this)">🍽️ Plat</button>
-            <button type="button" class="sbtn" data-cat="Desserts / Surprises" onclick="selectCategory(this)">🍰 Dessert</button>
-          </div>
-        </div>
+        <div class="fg"><label>Catégorie</label><div class="seg">
+          <button type="button" class="sbtn active" data-cat="Entrées" onclick="selectCategory(this)">🥗 Entrée</button>
+          <button type="button" class="sbtn" data-cat="Plats" onclick="selectCategory(this)">🍽️ Plat</button>
+          <button type="button" class="sbtn" data-cat="Desserts / Surprises" onclick="selectCategory(this)">🍰 Dessert</button>
+        </div></div>
         <div class="fg"><label>Nom du plat *</label><input type="text" id="dishName" list="dishNamesList"><datalist id="dishNamesList"></datalist></div>
-        <div class="frow">
-          <div class="fg"><label>Qui / Responsable</label><input type="text" id="dishPerson"></div>
-          <div class="fg"><label>Convives / Quantité</label><input type="text" id="dishPax"></div>
+        <div class="frow"><div class="fg"><label>Responsable</label><input type="text" id="dishPerson"></div><div class="fg"><label>Convives</label><input type="text" id="dishPax"></div></div>
+      </div>
+      <div class="fcard"><div class="fg"><label>🛒 Ingrédients</label>
+        <div class="irow">
+          <input type="text" id="ingQty" placeholder="Qté" inputmode="decimal" style="width:56px;flex:0 0 56px">
+          <select id="ingUnit" style="width:74px;flex:0 0 74px"><option value="">-</option><option value="g">g</option><option value="kg">kg</option><option value="ml">ml</option><option value="cl">cl</option><option value="l">l</option><option value="pcs">pcs</option><option value="c.à.s">c.à.s</option><option value="c.à.c">c.à.c</option><option value="pincée">pincée</option><option value="sachet">sachet</option><option value="boîte">boîte</option></select>
+          <input type="text" id="ingName" list="ingredientNamesList" placeholder="ingrédient" style="flex:1;min-width:0" oninput="updateIngSuggestions()">
+          <button type="button" class="btn bsoft bsm" onclick="addQuickIngredient()">+</button>
         </div>
-      </div>
-      <div class="fcard">
-        <div class="fg">
-          <label>🛒 Ingrédients</label>
-          <div class="irow">
-            <input type="text" id="ingQty" placeholder="Qté" inputmode="decimal" style="width:56px;flex:0 0 56px">
-            <select id="ingUnit" style="width:74px;flex:0 0 74px">
-              <option value="">-</option><option value="g">g</option><option value="kg">kg</option>
-              <option value="ml">ml</option><option value="cl">cl</option><option value="l">l</option>
-              <option value="pcs">pcs</option><option value="c.à.s">c.à.s</option>
-              <option value="c.à.c">c.à.c</option><option value="pincée">pincée</option>
-              <option value="sachet">sachet</option><option value="boîte">boîte</option>
-            </select>
-            <input type="text" id="ingName" list="ingredientNamesList" placeholder="ingrédient" style="flex:1;min-width:0" oninput="updateIngSuggestions()">
-            <button type="button" class="btn bsoft bsm" onclick="addQuickIngredient()">+</button>
-          </div>
-          <datalist id="ingredientNamesList"></datalist>
-          <div class="isugg" id="ingSuggestions"></div>
-          <div class="ichips" id="modalIngChips"></div>
-        </div>
-      </div>
-      <div class="fcard">
-        <div class="fg"><label>📝 Recette</label><textarea id="dishRecipe" rows="4"></textarea></div>
-        <div class="fg"><label>🔗 Liens / docs</label><textarea id="dishLinks" rows="2"></textarea></div>
-      </div>
-      <div class="fcard">
-        <div class="fg">
-          <label>📷 Photos</label>
-          <div class="pbtns">
-            <label>📷 Prendre<input type="file" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)"></label>
-            <label>🖼️ Galerie<input type="file" accept="image/*" multiple onchange="handlePhotoSelect(event)"></label>
-          </div>
-          <div class="pgal" id="modalPhotoGallery"></div>
-        </div>
-      </div>
+        <datalist id="ingredientNamesList"></datalist><div class="isugg" id="ingSuggestions"></div><div class="ichips" id="modalIngChips"></div>
+      </div></div>
+      <div class="fcard"><div class="fg"><label>📝 Recette</label><textarea id="dishRecipe" rows="4"></textarea></div><div class="fg"><label>🔗 Liens / docs</label><textarea id="dishLinks" rows="2"></textarea></div></div>
+      <div class="fcard"><div class="fg"><label>📷 Photos</label><div class="pbtns"><label>📷 Prendre<input type="file" accept="image/*" capture="environment" onchange="handlePhotoSelect(event)"></label><label>🖼️ Galerie<input type="file" accept="image/*" multiple onchange="handlePhotoSelect(event)"></label></div><div class="pgal" id="modalPhotoGallery"></div></div></div>
     </div>
-    <div class="mfoot">
-      <button class="btn bout" onclick="closeDishModal()">Annuler</button>
-      <button class="btn bpri" onclick="saveDish()">✓ Enregistrer</button>
-    </div>
+    <div class="mfoot"><button class="btn bout" onclick="closeDishModal()">Annuler</button><button class="btn bpri" onclick="saveDish()">✓ Enregistrer</button></div>
   </div>
 </div>
 
+<!-- MODAL EVENTS -->
 <div class="mback no-print" id="eventsModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeEventsModal()">←</button><h2>📅 Événements</h2><span style="width:40px"></span></div>
     <div class="mbody">
       <div class="fcard" id="eventsList"></div>
-      <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">➕ Nouvel événement</div>
-        <div class="fg"><input type="text" id="newEventName" placeholder="Ex: Noël 2027, Nouvel An..."></div>
-        <div style="display:flex;gap:.4rem">
-          <button class="btn bpri bsm" onclick="createNewEvent(false)">Créer vide</button>
-          <button class="btn bout bsm" onclick="createNewEvent(true)">Dupliquer l'actuel</button>
-        </div>
-      </div>
+      <div class="fcard"><div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">➕ Nouvel événement</div><div class="fg"><input type="text" id="newEventName" placeholder="Ex: Noël 2027, Nouvel An..."></div><div style="display:flex;gap:.4rem"><button class="btn bpri bsm" onclick="createNewEvent(false)">Créer vide</button><button class="btn bout bsm" onclick="createNewEvent(true)">Dupliquer l'actuel</button></div></div>
     </div>
   </div>
 </div>
 
+<!-- MODAL IMPORT -->
 <div class="mback no-print" id="importDishesModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeImportDishesModal()">←</button><h2>📥 Importer des plats</h2><span style="width:40px"></span></div>
-    <div class="mbody">
-      <div class="fcard">
-        <div class="fg"><label>Depuis quel événement ?</label><select id="importSourceEvent" onchange="renderImportDishesList()"></select></div>
-        <div class="plist" id="importDishesList" style="max-height:340px"></div>
-        <div style="display:flex;gap:.4rem;margin-top:.45rem">
-          <button class="btn bsoft bsm" onclick="selectAllImport(true)">Tous</button>
-          <button class="btn bsoft bsm" onclick="selectAllImport(false)">Aucun</button>
-        </div>
-      </div>
-    </div>
-    <div class="mfoot">
-      <button class="btn bout" onclick="closeImportDishesModal()">Annuler</button>
-      <button class="btn bpri" onclick="executeImportDishes()">✓ Importer</button>
-    </div>
+    <div class="mbody"><div class="fcard"><div class="fg"><label>Depuis quel événement ?</label><select id="importSourceEvent" onchange="renderImportDishesList()"></select></div><div class="plist" id="importDishesList" style="max-height:340px"></div><div style="display:flex;gap:.4rem;margin-top:.45rem"><button class="btn bsoft bsm" onclick="selectAllImport(true)">Tous</button><button class="btn bsoft bsm" onclick="selectAllImport(false)">Aucun</button></div></div></div>
+    <div class="mfoot"><button class="btn bout" onclick="closeImportDishesModal()">Annuler</button><button class="btn bpri" onclick="executeImportDishes()">✓ Importer</button></div>
   </div>
 </div>
 
+<!-- MODAL PRINT -->
 <div class="mback no-print" id="printModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closePrintModal()">←</button><h2>🖨️ Imprimer</h2><span style="width:40px"></span></div>
@@ -299,40 +228,35 @@ main{padding:.8rem .8rem calc(var(--nav) + 90px + env(safe-area-inset-bottom));m
           <label class="pcheck"><input type="checkbox" id="prRecPhotos" checked> Photos</label>
         </div>
         <div class="plist" id="printDishList"></div>
-        <div style="display:flex;gap:.4rem;margin-top:.45rem">
-          <button class="btn bsoft bsm" onclick="selectAllPrint(true)">Tous</button>
-          <button class="btn bsoft bsm" onclick="selectAllPrint(false)">Aucun</button>
-        </div>
+        <div style="display:flex;gap:.4rem;margin-top:.45rem"><button class="btn bsoft bsm" onclick="selectAllPrint(true)">Tous</button><button class="btn bsoft bsm" onclick="selectAllPrint(false)">Aucun</button></div>
       </div>
       <div class="fcard"><label class="pcheck"><input type="checkbox" id="prGallery"> 📷 Galerie photos uniquement</label></div>
     </div>
-    <div class="mfoot">
-      <button class="btn bout" onclick="closePrintModal()">Annuler</button>
-      <button class="btn bpri" onclick="executePrint()">🖨️ Imprimer / PDF</button>
-    </div>
+    <div class="mfoot"><button class="btn bout" onclick="closePrintModal()">Annuler</button><button class="btn bpri" onclick="executePrint()">🖨️ Imprimer / PDF</button></div>
   </div>
 </div>
 
+<!-- MODAL STORAGE / PCLOUD -->
 <div class="mback no-print" id="storageModal">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeStorageModal()">←</button><h2>💾 Stockage & Partage</h2><span style="width:40px"></span></div>
     <div class="mbody">
       <div class="fcard" id="storageInfo"></div>
       <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">👤 Identifiant de cet appareil</div>
-        <div class="fg"><input type="text" id="userNameInput" placeholder="Ex: Jean, Marie..." oninput="setUserName(this.value)"></div>
-        <div class="hint">Sert à afficher qui a pris la main sur le fichier.</div>
+        <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">👤 Votre nom (verrouillage)</div>
+        <input type="text" id="userNameInput" placeholder="Ex: Jean, Marie..." oninput="setUserName(this.value)" style="width:100%;padding:.65rem .75rem;border:1px solid #d8b8b2;border-radius:9px">
+        <div class="hint">Sert à afficher qui modifie le fichier en cours.</div>
       </div>
       <div class="fcard">
         <div style="font-weight:700;color:var(--pd);margin-bottom:.4rem">☁️ pCloud</div>
         <div id="pcOn" style="display:none">
           <div style="background:#e8f5e9;border-radius:8px;padding:.55rem;margin-bottom:.5rem;font-size:.86rem">✅ Connecté (<span id="pcEmail"></span>)<br><span id="pcLast" style="font-size:.8rem;color:#555"></span></div>
           <label style="display:flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;margin-bottom:.5rem"><input type="checkbox" id="pcAuto" onchange="state.pCloud.autoSync=this.checked;persist(true)"> Synchronisation automatique</label>
-          <div style="display:flex;gap:.4rem;margin-bottom:.4rem">
-            <button class="btn bpri bsm" onclick="syncToPCloud(true)">📤 Envoyer</button>
-            <button class="btn bout bsm" onclick="loadFromPCloud(true)">📥 Recharger</button>
-          </div>
+          <div style="display:flex;gap:.4rem;margin-bottom:.4rem"><button class="btn bpri bsm" onclick="syncToPCloud(true)">📤 Envoyer</button><button class="btn bout bsm" onclick="loadFromPCloud(true)">📥 Recharger</button></div>
           <button class="btn bout bsm" style="width:100%;color:#b33" onclick="pcloudDisconnect()">🔌 Déconnecter</button>
         </div>
         <div id="pcOff">
-          <div class="fg"><label>E-mail pCloud</label><input type
+          <div class="fg"><label>E-mail pCloud</label><input type="email" id="pcEmailIn" placeholder="vous@exemple.com" autocomplete="username"></div>
+          <div class="fg"><label>Mot de passe pCloud</label><input type="password" id="pcPassIn" placeholder="••••••••" autocomplete="current-password"></div>
+          <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="pcloudLogin(event)">🔐 Se connecter à pCloud</button>
+          <details style="font-size:.82rem;color:var(--mut)"><summary style="cursor:pointer">2FA ? Utiliser un jeton manuel</summary><div class="fg" style="margin-top:.

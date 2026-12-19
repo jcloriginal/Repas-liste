@@ -7,20 +7,20 @@
 <meta name="theme-color" content="#732b27">
 <title>Repas & Courses</title>
 <style>
-:root{--bg:#b94e48;--bg2:#fdf3f0;--pri:#b94e48;--pd:#8a322d;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:62px}
+:root{--bg:#b94e48;--bg2:#fdf3f0;--pri:#b94e48;--pd:#8a322d;--pdd:#732b27;--acc:#f7e3df;--txt:#2d2327;--mut:#7a6870;--bor:#ecc9c4;--nav:62px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.4}
+html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.4}
 input,select,textarea,button{font-family:inherit;font-size:16px}
 header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#9c3d38,#732b27);color:#fff;padding:.6rem .8rem;padding-top:calc(.6rem + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:.4rem}
 .evbtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.95rem;font-weight:700;padding:.35rem .55rem;border-radius:8px;max-width:170px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer}
-.hbtn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem .6rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer}
+.hbtn{background:rgba(255,255,255,.2);border:none;color:#fff;padding:.45rem .6rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;position:relative}
 main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
 .bnav{position:fixed;bottom:0;left:0;right:0;height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--bor);display:grid;grid-template-columns:repeat(3,1fr);z-index:100}
 .ni{border:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);font-size:.74rem;font-weight:600;cursor:pointer}
 .ni .ic{font-size:1.35rem;line-height:1}.ni.active{color:var(--pd)}
 .bdg{background:var(--pri);color:#fff;font-size:.66rem;padding:1px 5px;border-radius:999px;margin-left:2px}
 .fab{position:fixed;right:.9rem;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));background:#fff;color:var(--pd);border:none;border-radius:999px;padding:.7rem 1.1rem;font-weight:800;font-size:.95rem;box-shadow:0 4px 16px rgba(0,0,0,.35);z-index:90;cursor:pointer}
-.lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.5rem .7rem;margin-bottom:.6rem;font-size:.85rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.lockbar{background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;border-radius:10px;padding:.5rem .7rem;margin-bottom:.6rem;font-size:.85rem;font-weight:600;display:none;align-items:center;justify-content:space-between;gap:.4rem}
 .lockbar.show{display:flex}.lockbar.locked{background:#fdecea;border-color:#f5c6cb;color:#8a1c1c}
 .chead{display:flex;align-items:center;justify-content:space-between;gap:.35rem;margin-bottom:.5rem;padding-bottom:.3rem;border-bottom:2px solid rgba(255,255,255,.35)}
 .chead h2{margin:0;font-size:1.02rem;color:#fff;flex:1}
@@ -114,7 +114,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   <button class="evbtn" onclick="openEv()">📅 <span id="evName">Noël</span> ▾</button>
   <div style="display:flex;gap:.3rem">
     <button class="hbtn" onclick="openPrint()">🖨️</button>
-    <button class="hbtn" onclick="openShare()">💾</button>
+    <button class="hbtn" onclick="openCloud()">💾</button>
   </div>
 </header>
 
@@ -124,11 +124,11 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   <section id="shopView" style="display:none">
     <div class="no-print" style="display:flex;justify-content:space-between;margin-bottom:.6rem;gap:.4rem">
       <div style="display:flex;gap:.3rem">
-        <button class="hbtn" style="background:#fff;color:#8a322d;font-weight:800" id="fAll" onclick="setFil('all')">Tout</button>
+        <button class="hbtn" style="background:#fff;color:#8a322d" id="fAll" onclick="setFil('all')">Tout</button>
         <button class="hbtn" style="background:rgba(255,255,255,.8);color:#8a322d" id="fTodo" onclick="setFil('todo')">À acheter</button>
         <button class="hbtn" style="background:rgba(255,255,255,.8);color:#8a322d" id="fDone" onclick="setFil('done')">Pris</button>
       </div>
-      <button class="btn bsm" style="background:#fff;color:#8a322d;font-weight:800" onclick="openPrint('shop')">🖨️ PDF</button>
+      <button class="btn btop bsm no-print" style="background:#fff;color:#8a322d;font-weight:800" onclick="openPrint('shop')">🖨️ PDF</button>
     </div>
     <div id="shopC"></div>
     <div class="erow no-print"><input type="text" id="extraIn" placeholder="Article libre (pain, glace...)"><button class="btn bsoft bsm" onclick="addExtra()">+ Ajouter</button></div>
@@ -136,7 +136,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   <section id="recView" style="display:none">
     <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem">
       <strong style="color:#fff">Recettes & Documents</strong>
-      <button class="btn bsm" style="background:#fff;color:#8a322d;font-weight:800" onclick="openPrint('rec')">🖨️ PDF</button>
+      <button class="btn bsm no-print" style="background:#fff;color:#8a322d;font-weight:800" onclick="openPrint('rec')">🖨️ PDF</button>
     </div>
     <div id="recC"></div>
   </section>
@@ -150,6 +150,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   <button class="ni" id="nRec" onclick="tab('rec')"><span class="ic">📖</span><span>Recettes</span></button>
 </nav>
 
+<!-- MODAL DISH -->
 <div class="mback no-print" id="dishM">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeDish()">←</button><h2 id="dishTitle">Nouveau plat</h2><button class="btn bpri bsm" style="flex:0 0 auto" onclick="saveDish()">Enregistrer</button></div>
@@ -176,8 +177,8 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
         <div class="ichips" id="ingChips"></div>
       </div></div>
       <div class="fcard"><div class="fg"><label>📝 Recette / Préparation</label><textarea id="dishRecipe" rows="4"></textarea></div><div class="fg"><label>🔗 Liens / Documents</label><textarea id="dishLinks" rows="2"></textarea></div></div>
-      <div class="fcard"><div class="fg"><label>📷 Photo</label>
-        <div class="pbtns"><label>📷 Prendre<input type="file" accept="image/*" capture="environment" onchange="pickPhoto(event)"></label><label>🖼️ Galerie<input type="file" accept="image/*" onchange="pickPhoto(event)"></label></div>
+      <div class="fcard"><div class="fg"><label>📷 Photos (stockées sur l'appareil)</label>
+        <div class="pbtns"><label>📷 Prendre<input type="file" accept="image/*" capture="environment" onchange="pickPhotos(event)"></label><label>🖼️ Galerie<input type="file" accept="image/*" multiple onchange="pickPhotos(event)"></label></div>
         <div class="pgal" id="dishPhotos"></div>
       </div></div>
     </div>
@@ -185,6 +186,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
+<!-- MODAL EVENTS -->
 <div class="mback no-print" id="evM">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeEv()">←</button><h2>📅 Événements</h2><span style="width:34px"></span></div>
@@ -198,6 +200,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
+<!-- MODAL IMPORT DISHES -->
 <div class="mback no-print" id="impM">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closeImp()">←</button><h2>📥 Importer des plats</h2><span style="width:34px"></span></div>
@@ -213,6 +216,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
+<!-- MODAL PRINT -->
 <div class="mback no-print" id="printM">
   <div class="msheet">
     <div class="mhead"><button class="btn bout bsm" onclick="closePrint()">←</button><h2>🖨️ Imprimer / PDF</h2><span style="width:34px"></span></div>
@@ -239,23 +243,27 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
   </div>
 </div>
 
-<div class="mback no-print" id="shareM">
+<!-- MODAL PARTAGE / SAUVEGARDE (sans pCloud) -->
+<div class="mback no-print" id="cloudM">
   <div class="msheet">
-    <div class="mhead"><button class="btn bout bsm" onclick="closeShare()">←</button><h2>💾 Partage & Sauvegarde</h2><span style="width:34px"></span></div>
+    <div class="mhead"><button class="btn bout bsm" onclick="closeCloud()">←</button><h2>💾 Partage & Sauvegarde</h2><span style="width:34px"></span></div>
     <div class="mbody">
       <div class="fcard">
-        <div class="fg"><label>👤 Votre prénom</label><input type="text" id="userIn" placeholder="Ex: Jean, Marie..." oninput="setUser(this.value)"></div>
-        <div class="hint">Sert à afficher qui a modifié.</div>
+        <div class="fg"><label>👤 Votre prénom (verrouillage)</label><input type="text" id="userIn" placeholder="Ex: Jean, Marie..." oninput="setUser(this.value)"></div>
+        <div class="hint">Identifie qui a pris la main.</div>
       </div>
       <div class="fcard">
-        <div style="font-weight:700;color:var(--pd);margin-bottom:.35rem">📲 Partager vers un autre téléphone</div>
-        <p style="font-size:.84rem;margin:0 0 .5rem 0">1. <b>Partager la liste</b> → envoyez le .json (WhatsApp, AirDrop, ou <b>Guardar em pCloud</b>).<br>2. Sur l'autre téléphone : <b>Importer un .json</b> → choisissez le fichier reçu.</p>
-        <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="shareJson()">📤 Partager la liste (.json)</button>
-        <label class="btn bout bsm" style="width:100%">📥 Importer un fichier (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="impJson(event)"></label>
+        <div style="font-weight:700;color:var(--pd);margin-bottom:.35rem">📲 Transférer vers un autre téléphone</div>
+        <p style="font-size:.84rem;margin:0 0 .55rem 0">
+          1. Sur ce téléphone : <b>Exporter / Partager (.json)</b> → envoyez le fichier par WhatsApp, AirDrop, e-mail ou <b>Guardar em pCloud</b>.<br>
+          2. Sur l'autre téléphone : ouvrez cette page → <b>Importer un .json</b> → choisissez le fichier reçu.
+        </p>
+        <button class="btn bpri bsm" style="width:100%;margin-bottom:.4rem" onclick="expJson()">📤 Exporter / Partager (.json)</button>
+        <label class="btn bout bsm" style="width:100%">📥 Importer un .json<input type="file" accept=".json,application/json" style="display:none" onchange="impJson(event)"></label>
       </div>
       <div class="fcard">
-        <p style="font-size:.84rem;margin:0 0 .5rem 0">Sauvegarde automatique sur ce téléphone. Fonctionne hors-ligne.</p>
-        <button class="btn bout bsm" style="width:100%;color:#b33;border-color:#e09" onclick="resetAll()">🗑️ Réinitialiser</button>
+        <p style="font-size:.84rem;margin:0 0 .5rem 0">Sauvegarde automatique locale sur ce téléphone (fonctionne hors-ligne). Les photos restent sur l'appareil.</p>
+        <button class="btn bout bsm" style="width:100%;color:#b33;border-color:#e09" onclick="resetAll()">🗑️ Réinitialiser les données</button>
       </div>
     </div>
   </div>
@@ -265,7 +273,7 @@ main{padding:.7rem .7rem calc(var(--nav) + 85px + env(safe-area-inset-bottom));m
 <div id="printArea"></div>
 
 <script>
-const LS='repas_local_v7';
+const LS='repas_local_v9';
 let S={events:[],currentEventId:null,userName:'',lockedBy:null,lockedAt:0,updatedAt:0};
 let curIngs=[],curCat='Entrées',curPhotos=[],photoCache={},fil='all',dbPhotos=null;
 
@@ -276,12 +284,39 @@ function getEv(){return S.events.find(e=>e.id===S.currentEventId)||S.events[0]}
 function clean(n){return String(n||'').trim().replace(/^(de\s+|d'|du\s+|des\s+|la\s+|le\s+|les\s+|l')/i,'').replace(/\s+/g,' ').trim()}
 function norm(n){return clean(n).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 
-function openPhotoDB(){return new Promise(r=>{if(!window.indexedDB)return r(null);const q=indexedDB.open('RepasPhotosDB',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}
-function loadAllPhotos(){return new Promise(r=>{if(!dbPhotos)return r({});const out={},tx=dbPhotos.transaction('photos','readonly'),q=tx.objectStore('photos').openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else r(out)};q.onerror=()=>r({})})}
-function savePhoto(id,u){return new Promise(r=>{if(!dbPhotos)return r();const tx=dbPhotos.transaction('photos','readwrite');tx.objectStore('photos').put(u,id);tx.oncomplete=()=>r();tx.onerror=()=>r()})}
-function delPhoto(id){return new Promise(r=>{if(!dbPhotos)return r();const tx=dbPhotos.transaction('photos','readwrite');tx.objectStore('photos').delete(id);tx.oncomplete=()=>r();tx.onerror=()=>r()})}
+function openPhotoDB(){
+  return new Promise(r=>{
+    if(!window.indexedDB)return r(null);
+    const q=indexedDB.open('RepasPhotosDB',1);
+    q.onupgradeneeded=()=>q.result.createObjectStore('photos');
+    q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);
+  });
+}
+function loadAllPhotos(){
+  return new Promise(r=>{
+    if(!dbPhotos)return r({});
+    const out={},tx=dbPhotos.transaction('photos','readonly'),st=tx.objectStore('photos'),q=st.openCursor();
+    q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else r(out)};
+    q.onerror=()=>r({});
+  });
+}
+function savePhoto(id,dataUrl){
+  return new Promise(r=>{
+    if(!dbPhotos)return r();
+    const tx=dbPhotos.transaction('photos','readwrite');tx.objectStore('photos').put(dataUrl,id);
+    tx.oncomplete=()=>r();tx.onerror=()=>r();
+  });
+}
+function delPhoto(id){
+  return new Promise(r=>{
+    if(!dbPhotos)return r();
+    const tx=dbPhotos.transaction('photos','readwrite');tx.objectStore('photos').delete(id);
+    tx.oncomplete=()=>r();tx.onerror=()=>r();
+  });
+}
 
 function allIngPool(){
-  const s=new Set();
+  const set=new Set();
   S.events.forEach(ev=>(ev.dishes||[]).forEach(d=>{
-    (d.ingredients||[]).forEach(i=>{if(i.name&&i.name.trim())
+    (d.ingredients||[]).forEach(i=>{if(i.name&&i.name.trim())set.add(clean(i.name))});
+    if(d.name)d.name.split(/[\
